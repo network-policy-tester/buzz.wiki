@@ -39,13 +39,12 @@ The components includes:
   Copy `utils.h` and `driver.c` generated under `buzz/BuzzGui/Generator/` into `buzz/KLEE/buzz/` folder.
   In terminal, enter the following command:
 
-  `cd buzz/KLEE/buzz'
-
-  `llvm-gcc -I /buzz/klee/include -emit-llvm -c driver.c -o driver.bc'
-
-  `klee --libc=uclibc --posix-runtime driver.bc`
-
-  `ktest-tool --write-ints klee-last/test000001.ktest >>multistage.adu`
+```
+cd buzz/KLEE/buzz
+llvm-gcc -I /buzz/klee/include -emit-llvm -c driver.c -o driver.bc
+klee --libc=uclibc --posix-runtime driver.bc
+ktest-tool --write-ints klee-last/test000001.ktest >>multistage.adu
+```
 
   The result abstract test data unit triggers two things:
 
