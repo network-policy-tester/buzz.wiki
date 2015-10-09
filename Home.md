@@ -28,7 +28,7 @@ The components includes:
 ### 2. Example: testing multistage trigger in Buzz paper
 * **Import policy with Buzz GUI**
 
-  Open `buzz/BuzzGui/index.html` with Chrome, then click `Choose File` button and select policy file `policy_multistage`. The policy will be displayed in Chrome. Note that every component is draggable in the GUI, and switch to a simpler mode by clicking `click mode`.
+  Open `buzz/BuzzGui/index.html` with Chrome, then click `Choose File` button and select policy file `policy_multistage`. The policy will be displayed in Chrome. Note that every component is draggable in the GUI, and switch to a simpler mode by clicking `click mode` button.
 
   In terminal, enter the following command:
 
