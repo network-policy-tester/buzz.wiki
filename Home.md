@@ -26,7 +26,7 @@ The components includes:
 4. Flowtag controller and flowtag extended middleboxes.
 
 ### 2. Example: testing multistage trigger in Buzz paper
-1. **Import policy with Buzz GUI**
+* **Import policy with Buzz GUI**
 
   Open `buzz/BuzzGui/index.html` with Chrome, then click `Choose File` button and select policy file `policy_multistage`. The policy will be displayed in Chrome. Note that every component is draggable in the GUI, and switch to a simpler mode by clicking `click mode`.
 
@@ -34,7 +34,7 @@ The components includes:
 
   `python buzz/BuzzGui/Generator/generator.py`
 
-2. **Symbolic Execution with KLEE**
+* **Symbolic Execution with KLEE**
 
   Copy `utils.h` and `driver.c` generated under `buzz/BuzzGui/Generator/` into `buzz/KLEE/buzz/` folder.
   In terminal, enter the following command:
@@ -53,7 +53,40 @@ The components includes:
 
     2) Then triggers a heavy IPS to block the traffic with a bad signature. 
 
-3. **Translate abstract test data unit into traffic generation scripts**
+```
+ktest file : 'klee-last/test000001.ktest'
+args       : ['driver.bc']
+num objects: 9
+object    0: name: 'model_version'
+object    0: size: 4
+object    0: data: 1
+object    1: name: 'pkt1.packet.tcpSYN'
+object    1: size: 4
+object    1: data: 1
+object    2: name: 'pkt2.packet.tcpSYN'
+object    2: size: 4
+object    2: data: 1
+object    3: name: 'pkt3.packet.tcpSYN'
+object    3: size: 4
+object    3: data: 1
+object    4: name: 'pkt4.packet.tcpSYN'
+object    4: size: 4
+object    4: data: 0
+object    5: name: 'pkt1.packet.signature'
+object    5: size: 4
+object    5: data: 0
+object    6: name: 'pkt2.packet.signature'
+object    6: size: 4
+object    6: data: 0
+object    7: name: 'pkt3.packet.signature'
+object    7: size: 4
+object    7: data: 1
+object    8: name: 'pkt4.packet.signature'
+object    8: size: 4
+object    8: data: 0
+```
+
+* **Translate abstract test data unit into traffic generation scripts**
 
   Copy `multistage.adu` generated under `buzz/KLEE/buzz` into `buzz/Translator'. 
   Then execute the following command: 
