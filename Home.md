@@ -53,6 +53,7 @@ The components includes:
 
     2) Then triggers a heavy IPS to block the traffic with a bad signature. 
 
+  The result `multistage.adu` of symbolic execution is as follows:
 ```
 ktest file : 'klee-last/test000001.ktest'
 args       : ['driver.bc']
